@@ -27,7 +27,7 @@ Port 22
 ListenAddress 0.0.0.0
 PermitRootLogin yes
 PasswordAuthentication yes
-KbdInteractiveAuthentication yes
+KbdInteractiveAuthentication no
 MaxStartups 100:30:200
 TCPKeepAlive yes
 ClientAliveInterval 30
@@ -35,6 +35,8 @@ ClientAliveCountMax 5
 EOF
 sed -i 's/^#\?PasswordAuthentication .*/PasswordAuthentication yes/' /etc/ssh/sshd_config 2>/dev/null || true
 sed -i 's/^#\?PermitRootLogin .*/PermitRootLogin yes/' /etc/ssh/sshd_config 2>/dev/null || true
+sed -i 's/^#\?KbdInteractiveAuthentication .*/KbdInteractiveAuthentication no/' /etc/ssh/sshd_config 2>/dev/null || true
+sed -i 's/^#\?ChallengeResponseAuthentication .*/ChallengeResponseAuthentication no/' /etc/ssh/sshd_config 2>/dev/null || true
 
 # 4. Root password
 echo "root:${ROOT_PASS}" | chpasswd
