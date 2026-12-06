@@ -30,20 +30,20 @@ RUN apt-get update \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
-RUN locale-gen en_US.UTF-8
-ENV LANG=en_US.UTF-8
-ENV LC_ALL=en_US.UTF-8
-ENV LANGUAGE=en_US.UTF-8
+# C.UTF-8 sudah tersedia di Debian, menghindari warning setlocale.
+ENV LANG=C.UTF-8
+ENV LC_ALL=C.UTF-8
 ENV TERM=xterm-256color
 
 RUN ln -sf /usr/bin/python3 /usr/local/bin/python \
     && ln -sf /usr/bin/pip3 /usr/local/bin/pip
 
-# banner welcome.sh sengaja TIDAK dipasang, agar tidak muncul saat login SSH.
+# Banner login SSH: logo DEBIAN + informasi sistem.
 COPY entrypoint.sh /entrypoint.sh
+COPY welcome.sh /etc/profile.d/welcome.sh
 
-RUN sed -i 's/\r$//' /entrypoint.sh \
-    && chmod +x /entrypoint.sh
+RUN sed -i 's/\r$//' /entrypoint.sh /etc/profile.d/welcome.sh \
+    && chmod +x /entrypoint.sh /etc/profile.d/welcome.sh
 
 EXPOSE 22 8080
 
