@@ -30,6 +30,14 @@ RUN apt-get update \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
+# gotop - monitor resource sistem di terminal (fork yang masih dirawat)
+RUN ARCH="$(dpkg --print-architecture)" && \
+    if [ "$ARCH" != "amd64" ] && [ "$ARCH" != "arm64" ]; then ARCH="amd64"; fi && \
+    curl -fsSL "https://github.com/xxxserxxx/gotop/releases/download/v4.2.0/gotop_v4.2.0_linux_${ARCH}.tgz" -o /tmp/gotop.tgz && \
+    tar -xzf /tmp/gotop.tgz -C /usr/local/bin gotop && \
+    chmod +x /usr/local/bin/gotop && \
+    rm -f /tmp/gotop.tgz
+
 # C.UTF-8 sudah tersedia di Debian, menghindari warning setlocale.
 ENV LANG=C.UTF-8
 ENV LC_ALL=C.UTF-8
