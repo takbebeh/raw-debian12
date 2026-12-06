@@ -23,7 +23,7 @@ _cores="$(nproc 2>/dev/null)"; : "${_cores:=1}"
 _mem="$(free -h 2>/dev/null | awk '/^Mem:/ {print $3 " / " $2}')"
 _disk="$(df -h / 2>/dev/null | awk 'NR==2 {print $3 " / " $2 " (" $5 ")"}')"
 _api_port="${PORT:-8080}"
-
+clear
 printf '\n'
 printf '  🌀  Debian 12 (bookworm)\n'
 printf '  ────────────────────────────────────────────────────────\n'
